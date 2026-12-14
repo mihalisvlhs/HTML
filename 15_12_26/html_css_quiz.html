@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Αξιολόγησης HTML & CSS (25 Ερωτήσεις)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 28px 32px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+    }
+
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.75rem;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    .progress-bar-wrap {
+      background: var(--card);
+      padding: 14px 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .progress-bar-wrap span {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.2s;
+    }
+
+    .question-card.unanswered {
+      border: 2px solid #f59e0b;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .q-badge {
+      background-color: #e0e7ff;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .q-points {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .q-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin: 0 0 14px 0;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .option-label:hover {
+      background-color: #f8fafc;
+      border-color: var(--primary-light);
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      margin: 28px 0;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 13px 26px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-submit {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-submit:hover {
+      background-color: #172554;
+    }
+
+    .btn-reset {
+      background-color: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-reset:hover {
+      background-color: #cbd5e1;
+    }
+
+    #results-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 28px;
+      margin-top: 24px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .score-box {
+      text-align: center;
+      padding: 20px;
+      border-radius: 10px;
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .score-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 6px 0;
+    }
+
+    .score-grade {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .wrong-item {
+      background-color: var(--danger-bg);
+      border-left: 5px solid var(--danger);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .wrong-item h4 {
+      margin: 0 0 8px 0;
+      color: var(--danger);
+    }
+
+    .wrong-item p {
+      margin: 5px 0;
+      font-size: 0.95rem;
+    }
+
+    .feedback-note {
+      background-color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-top: 8px;
+      border: 1px solid #fecaca;
+      color: #1e293b;
+    }
+
+    .all-correct {
+      background-color: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #86efac;
+      padding: 18px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Quiz Αξιολόγησης: HTML &amp; CSS</h1>
+    <p>25 ερωτήσεις πολλαπλής επιλογής (4 μονάδες η καθεμία &bull; Σύνολο: 100 μονάδες)</p>
+  </header>
+
+  <div class="progress-bar-wrap">
+    <span id="answered-counter">Απαντημένες: 0 / 25</span>
+    <span style="font-size: 0.9rem; color: var(--muted);">Κάθε σωστή απάντηση = 4 μονάδες</span>
+  </div>
+
+  <form id="quiz-form"></form>
+
+  <div class="actions">
+    <button type="button" class="btn-submit" onclick="gradeQuiz()">Υποβολή &amp; Βαθμολόγηση</button>
+    <button type="button" class="btn-reset" onclick="resetQuiz()">Επαναφορά Quiz</button>
+  </div>
+
+  <div id="results-panel"></div>
+</div>
+
+<script>
+  const questions = [
+    {
+      topic: "Βασική δομή HTML",
+      question: "Ποια δήλωση πρέπει να βρίσκεται στην πρώτη γραμμή ενός εγγράφου HTML5 ώστε ο browser να αναγνωρίσει την έκδοση της γλώσσας;",
+      options: [
+        "&lt;html version=&quot;5&quot;&gt;",
+        "&lt;!DOCTYPE html&gt;",
+        "&lt;head html5&gt;",
+        "&lt;meta type=&quot;html5&quot;&gt;"
+      ],
+      correct: 1,
+      feedback: "Η δήλωση &lt;!DOCTYPE html&gt; τοποθετείται πάντα στην κορυφή του αρχείου για να ενημερώσει τον browser ότι το έγγραφο ακολουθεί τα πρότυπα της HTML5."
+    },
+    {
+      topic: "Βασική δομή HTML",
+      question: "Πού τοποθετείται η ετικέτα &lt;meta charset=&quot;UTF-8&quot;&gt; και ποιος είναι ο ρόλος της;",
+      options: [
+        "Μέσα στο &lt;body&gt;, για να εμφανίζει ελληνικά κεφαλαία γράμματα.",
+        "Μέσα στο &lt;head&gt;, για να υποστηρίζονται σωστά οι ελληνικοί και διεθνείς χαρακτήρες.",
+        "Μετά το &lt;/html&gt;, για να συνδέει το αρχείο CSS.",
+        "Μέσα στο &lt;footer&gt;, για να δηλώνει τη γλώσσα του συντάκτη."
+      ],
+      correct: 1,
+      feedback: "Η ετικέτα &lt;meta charset=&quot;UTF-8&quot;&gt; μπαίνει μέσα στο &lt;head&gt; (κατά προτίμηση πριν από το &lt;title&gt;) ώστε ο browser να αποκωδικοποιήσει σωστά τα ελληνικά γράμματα."
+    },
+    {
+      topic: "Σημασιολογική HTML (Semantic)",
+      question: "Ποια από τις παρακάτω ετικέτες χρησιμοποιείται σημασιολογικά για να περιέχει το κύριο, μοναδικό περιεχόμενο μιας ιστοσελίδας;",
+      options: [
+        "&lt;section&gt;",
+        "&lt;aside&gt;",
+        "&lt;main&gt;",
+        "&lt;footer&gt;"
+      ],
+      correct: 2,
+      feedback: "Η ετικέτα &lt;main&gt; ορίζει το κεντρικό περιεχόμενο της σελίδας, βοηθώντας τις μηχανές αναζήτησης (SEO) και τους αναγνώστες οθόνης να το ξεχωρίσουν από μενού (&lt;nav&gt;) και υποσέλιδα (&lt;footer&gt;)."
+    },
+    {
+      topic: "Σημασιολογική HTML (Semantic)",
+      question: "Πώς βοηθά η ετικέτα &lt;footer&gt; στην προσβασιμότητα και τις μηχανές αναζήτησης;",
+      options: [
+        "Επιταχύνει αυτόματα τη λήψη των εικόνων της σελίδας.",
+        "Οριοθετεί το τέλος της σελίδας με βοηθητικές πληροφορίες (π.χ. επικοινωνία, copyright) διαχωρίζοντάς τες από το κύριο θέμα.",
+        "Κεντράρει αυτόματα όλο το κείμενο του ιστότοπου.",
+        "Αντικαθιστά την ετικέτα &lt;head&gt;."
+      ],
+      correct: 1,
+      feedback: "Το &lt;footer&gt; λειτουργεί ως σημασιολογικό ορόσημο για δευτερεύουσες πληροφορίες (επικοινωνία, όροι χρήσης, copyright), απομονώνοντας το επαναλαμβανόμενο περιεχόμενο από το κυρίως θέμα."
+    },
+    {
+      topic: "Headings",
+      question: "Ποια από τις παρακάτω δηλώσεις ισχύει για τις επικεφαλίδες (&lt;h1&gt; έως &lt;h6&gt;) στην HTML;",
+      options: [
+        "Η &lt;h6&gt; είναι η μεγαλύτερη και πιο σημαντική επικεφαλίδα.",
+        "Η &lt;h1&gt; αντιπροσωπεύει τον κύριο τίτλο της σελίδας και καλό είναι να υπάρχει μία ανά σελίδα.",
+        "Οι επικεφαλίδες χρησιμοποιούνται αποκλειστικά για να κάνουμε έντονο (bold) ένα κείμενο.",
+        "Δεν επιτρέπεται να χρησιμοποιήσουμε &lt;h2&gt; αν δεν έχουμε βάλει &lt;h3&gt;."
+      ],
+      correct: 1,
+      feedback: "Η &lt;h1&gt; είναι η κορυφαία επικεφαλίδα στην ιεραρχία (μεγαλύτερη σημασία για χρήστες και SEO), ενώ οι &lt;h2&gt;–&lt;h6&gt; οργανώνουν τις υποενότητες με φθίνουσα σειρά."
+    },
+    {
+      topic: "Links & a href",
+      question: "Πώς δημιουργούμε έναν υπερσύνδεσμο που ανοίγει τη σελίδα https://example.com σε νέα καρτέλα του browser;",
+      options: [
+        "&lt;a src=&quot;https://example.com&quot; open=&quot;new&quot;&gt;Επίσκεψη&lt;/a&gt;",
+        "&lt;a href=&quot;https://example.com&quot; target=&quot;_blank&quot;&gt;Επίσκεψη&lt;/a&gt;",
+        "&lt;link href=&quot;https://example.com&quot; target=&quot;_new&quot;&gt;Επίσκεψη&lt;/link&gt;",
+        "&lt;a url=&quot;https://example.com&quot; blank=&quot;true&quot;&gt;Επίσκεψη&lt;/a&gt;"
+      ],
+      correct: 1,
+      feedback: "Το attribute href ορίζει τη διεύθυνση προορισμού του συνδέσμου &lt;a&gt;, ενώ το target=&quot;_blank&quot; ανοίγει τον σύνδεσμο σε νέα καρτέλα."
+    },
+    {
+      topic: "Links & a href",
+      question: "Ποιος κώδικας δημιουργεί έναν εσωτερικό σύνδεσμο (anchor link) που μεταφέρει τον χρήστη στο στοιχείο με id=&quot;contact&quot;;",
+      options: [
+        "&lt;a href=&quot;contact&quot;&gt;Επικοινωνία&lt;/a&gt;",
+        "&lt;a href=&quot;.contact&quot;&gt;Επικοινωνία&lt;/a&gt;",
+        "&lt;a href=&quot;#contact&quot;&gt;Επικοινωνία&lt;/a&gt;",
+        "&lt;a id=&quot;contact&quot;&gt;Επικοινωνία&lt;/a&gt;"
+      ],
+      correct: 2,
+      feedback: "Για να παραπέμψουμε σε ένα id μέσα στην ίδια σελίδα, χρησιμοποιούμε το σύμβολο # μπροστά από το όνομα του id: href=&quot;#contact&quot;."
+    },
+    {
+      topic: "Links & a href",
+      question: "Πώς συντάσσεται σωστά ένας σύνδεσμος που ανοίγει το πρόγραμμα ηλεκτρονικού ταχυδρομείου για αποστολή email στο info@school.gr;",
+      options: [
+        "&lt;a href=&quot;email:info@school.gr&quot;&gt;Στείλτε email&lt;/a&gt;",
+        "&lt;a href=&quot;mailto:info@school.gr&quot;&gt;Στείλτε email&lt;/a&gt;",
+        "&lt;a mail=&quot;info@school.gr&quot;&gt;Στείλτε email&lt;/a&gt;",
+        "&lt;a href=&quot;http://info@school.gr&quot;&gt;Στείλτε email&lt;/a&gt;"
+      ],
+      correct: 1,
+      feedback: "Το πρόθεμα mailto: μέσα στο attribute href υποδεικνύει στον browser να ανοίξει τον προεπιλεγμένο client αλληλογραφίας."
+    },
+    {
+      topic: "Images",
+      question: "Ποια από τις παρακάτω ετικέτες εισάγει σωστά μια εικόνα με εναλλακτικό κείμενο περιγραφής;",
+      options: [
+        "&lt;image href=&quot;logo.png&quot; title=&quot;Λογότυπο&quot;&gt;",
+        "&lt;img src=&quot;logo.png&quot; alt=&quot;Λογότυπο&quot;&gt;",
+        "&lt;img link=&quot;logo.png&quot; desc=&quot;Λογότυπο&quot;&gt;&lt;/img&gt;",
+        "&lt;pic src=&quot;logo.png&quot; alt=&quot;Λογότυπο&quot;&gt;"
+      ],
+      correct: 1,
+      feedback: "Η ετικέτα &lt;img&gt; είναι αυτοκλειόμενη (void element), δέχεται το μονοπάτι της εικόνας στο src και την περιγραφή προσβασιμότητας στο alt."
+    },
+    {
+      topic: "Images",
+      question: "Γιατί είναι απαραίτητο το attribute alt στην ετικέτα &lt;img&gt;;",
+      options: [
+        "Για να αυξάνει αυτόματα την ανάλυση της εικόνας.",
+        "Για να εμφανίζεται περιγραφή αν δεν φορτώσει η εικόνα και για να τη διαβάζουν οι screen readers.",
+        "Για να μετατρέπει την εικόνα σε σύνδεσμο.",
+        "Για να αλλάζει το χρώμα φόντου της εικόνας."
+      ],
+      correct: 1,
+      feedback: "Το alt εξασφαλίζει προσβασιμότητα σε χρήστες με προβλήματα όρασης (screen readers), βοηθά τις μηχανές αναζήτησης και εμφανίζεται αν χαθεί το αρχείο εικόνας."
+    },
+    {
+      topic: "Inline, Internal, External CSS",
+      question: "Ποια είναι η σωστή σύνταξη για να συνδέσουμε ένα εξωτερικό αρχείο style.css μέσα στο &lt;head&gt; της HTML;",
+      options: [
+        "&lt;style src=&quot;style.css&quot;&gt;",
+        "&lt;css href=&quot;style.css&quot;&gt;",
+        "&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;",
+        "&lt;a rel=&quot;css&quot; href=&quot;style.css&quot;&gt;"
+      ],
+      correct: 2,
+      feedback: "Η ετικέτα &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt; τοποθετείται στο &lt;head&gt; και συνδέει ένα εξωτερικό φύλλο στυλ CSS."
+    },
+    {
+      topic: "Inline, Internal, External CSS",
+      question: "Ποιος από τους παρακάτω κώδικες Inline CSS είναι συντακτικά σωστός;",
+      options: [
+        "&lt;p style=&quot;color: blue; font-size: 18px;&quot;&gt;Κείμενο&lt;/p&gt;",
+        "&lt;p font-color=&quot;blue&quot;; font-size=&quot;18px&quot;;&gt;Κείμενο&lt;/p&gt;",
+        "&lt;p style=&quot;color=blue, font-size=18px&quot;&gt;Κείμενο&lt;/p&gt;",
+        "&lt;p css=&quot;color: blue; font-size: 18px;&quot;&gt;Κείμενο&lt;/p&gt;"
+      ],
+      correct: 0,
+      feedback: "Στο Inline CSS χρησιμοποιούμε το HTML attribute style=&quot;...&quot; και μέσα στα εισαγωγικά γράφουμε ζεύγη ιδιότητα: τιμή; χωρισμένα με ελληνικό ερωτηματικό (;)."
+    },
+    {
+      topic: "Inline, Internal, External CSS",
+      question: "Πού γράφεται ο κώδικας του Internal CSS (εσωτερικού CSS);",
+      options: [
+        "Μέσα στην ετικέτα &lt;style&gt; συνήθως εντός του &lt;head&gt;.",
+        "Μέσα στην ετικέτα &lt;script&gt; στο τέλος του &lt;body&gt;.",
+        "Μέσα σε ένα ξεχωριστό αρχείο με κατάληξη .css.",
+        "Μέσα στην ετικέτα &lt;title&gt;."
+      ],
+      correct: 0,
+      feedback: "Το Internal CSS περικλείεται από ετικέτες &lt;style&gt;...&lt;/style&gt; μέσα στο &lt;head&gt; της σελίδας και επηρεάζει μόνο το συγκεκριμένο αρχείο HTML."
+    },
+    {
+      topic: "CSS Syntax & Attributes",
+      question: "Στον κώδικα &lt;p id=&quot;intro&quot; style=&quot;color: red;&quot;&gt;, τι είναι το id, το style και το color αντίστοιχα;",
+      options: [
+        "Όλα είναι ιδιότητες CSS.",
+        "Τα id και style είναι HTML attributes, ενώ το color είναι ιδιότητα CSS.",
+        "Το id είναι ετικέτα HTML, ενώ τα style και color είναι HTML attributes.",
+        "Το style είναι ετικέτα HTML, ενώ τα id και color είναι τιμές."
+      ],
+      correct: 1,
+      feedback: "Τα id και style είναι καθολικά HTML attributes (χωρίζονται με κενό στην ετικέτα), ενώ το color είναι CSS property που βρίσκεται μέσα στην τιμή του style."
+    },
+    {
+      topic: "Hex Colors",
+      question: "Ποιο χρώμα αντιπροσωπεύει ο δεκαεξαδικός κωδικός #FF0000;",
+      options: [
+        "Καθαρό Πράσινο",
+        "Καθαρό Μπλε",
+        "Καθαρό Κόκκινο",
+        "Μαύρο"
+      ],
+      correct: 2,
+      feedback: "Στη μορφή #RRGGBB, τα δύο πρώτα ψηφία (FF = 255) αφορούν το Κόκκινο, ενώ τα άλλα δύο ζεύγη (00) είναι μηδενικά για Πράσινο και Μπλε."
+    },
+    {
+      topic: "Hex Colors",
+      question: "Ποιοι δεκαεξαδικοί κωδικοί αντιστοιχούν στο Λευκό και στο Μαύρο αντίστοιχα;",
+      options: [
+        "#000000 (Λευκό) και #FFFFFF (Μαύρο)",
+        "#FFFFFF (Λευκό) και #000000 (Μαύρο)",
+        "#111111 (Λευκό) και #999999 (Μαύρο)",
+        "#FF00FF (Λευκό) και #00FF00 (Μαύρο)"
+      ],
+      correct: 1,
+      feedback: "Η μέγιστη ένταση και των τριών χρωμάτων (#FFFFFF) δίνει λευκό, ενώ η πλήρης απουσία φωτός (#000000) δίνει μαύρο."
+    },
+    {
+      topic: "Lists",
+      question: "Ποια ετικέτα χρησιμοποιείται για τη δημιουργία αριθμημένης λίστας (Ordered List) και ποια για τα στοιχεία της;",
+      options: [
+        "&lt;ul&gt; για τη λίστα και &lt;li&gt; για κάθε στοιχείο",
+        "&lt;ol&gt; για τη λίστα και &lt;li&gt; για κάθε στοιχείο",
+        "&lt;li&gt; για τη λίστα και &lt;ol&gt; για κάθε στοιχείο",
+        "&lt;dl&gt; για τη λίστα και &lt;dt&gt; για κάθε στοιχείο"
+      ],
+      correct: 1,
+      feedback: "Το &lt;ol&gt; (Ordered List) δημιουργεί λίστα με αρίθμηση (1, 2, 3...) και κάθε γραμμή της ορίζεται με &lt;li&gt; (List Item)."
+    },
+    {
+      topic: "Lists",
+      question: "Ποια ιδιότητα CSS αφαιρεί τις κουκκίδες (bullets) από μια μη αριθμημένη λίστα &lt;ul&gt;;",
+      options: [
+        "bullet-style: none;",
+        "list-style-type: none;",
+        "text-decoration: none;",
+        "list-bullets: hidden;"
+      ],
+      correct: 1,
+      feedback: "Η ιδιότητα list-style-type: none; αφαιρεί τα προεπιλεγμένα bullets της λίστας (χρησιμοποιείται πολύ συχνά στα μενού πλοήγησης)."
+    },
+    {
+      topic: "Tables",
+      question: "Ποια είναι η σωστή σειρά ετικετών για τη δημιουργία μιας γραμμής με κελιά δεδομένων σε έναν πίνακα HTML;",
+      options: [
+        "&lt;table&gt; &rarr; &lt;td&gt; &rarr; &lt;tr&gt;",
+        "&lt;table&gt; &rarr; &lt;tr&gt; &rarr; &lt;td&gt;",
+        "&lt;tr&gt; &rarr; &lt;table&gt; &rarr; &lt;th&gt;",
+        "&lt;table&gt; &rarr; &lt;row&gt; &rarr; &lt;cell&gt;"
+      ],
+      correct: 1,
+      feedback: "Μέσα στον πίνακα (&lt;table&gt;) ορίζουμε πρώτα τη γραμμή (&lt;tr&gt; - table row) και μέσα στη γραμμή τα κελιά (&lt;td&gt; - table data ή &lt;th&gt; - table header)."
+    },
+    {
+      topic: "Tables",
+      question: "Πώς κεντράρουμε οριζόντια έναν πίνακα στη μέση της σελίδας με CSS;",
+      options: [
+        "align: center;",
+        "text-align: center;",
+        "margin: 0 auto;",
+        "table-align: middle;"
+      ],
+      correct: 2,
+      feedback: "Η ιδιότητα margin: 0 auto; (αυτόματα αριστερά και δεξιά περιθώρια) κεντράρει το ίδιο το στοιχείο &lt;table&gt;, ενώ το text-align: center; κεντράρει μόνο το κείμενο μέσα στα κελιά."
+    },
+    {
+      topic: "Colspan & Rowspan",
+      question: "Τι κάνει το attribute colspan=&quot;3&quot; μέσα σε ένα κελί &lt;td&gt; ή &lt;th&gt;;",
+      options: [
+        "Ενώνει 3 διαδοχικές γραμμές κατακόρυφα.",
+        "Επεκτείνει το κελί οριζόντια ώστε να καταλαμβάνει το πλάτος 3 στηλών.",
+        "Δημιουργεί 3 νέους πίνακες.",
+        "Ορίζει το πάχος του περιγράμματος σε 3 pixels."
+      ],
+      correct: 1,
+      feedback: "Το colspan (column span) συγχωνεύει κελιά οριζόντια κατά μήκος των στηλών. Αντίθετα, το rowspan συγχωνεύει κελιά κατακόρυφα κατά μήκος των γραμμών."
+    },
+    {
+      topic: "Colspan & Rowspan",
+      question: "Αν ένα κελί στην 1η γραμμή ενός πίνακα 2 στηλών έχει rowspan=&quot;2&quot;, πόσα κελιά &lt;td&gt; πρέπει να γράψουμε στη 2η γραμμή &lt;tr&gt;;",
+      options: [
+        "2 κελιά &lt;td&gt;",
+        "1 κελί &lt;td&gt;",
+        "3 κελιά &lt;td&gt;",
+        "Κανένα κελί"
+      ],
+      correct: 1,
+      feedback: "Επειδή το κελί με rowspan=&quot;2&quot; καταλαμβάνει ήδη τη μία θέση της 2ης γραμμής, στη 2η γραμμή απομένει μόνο 1 κενή στήλη, άρα γράφουμε 1 &lt;td&gt;."
+    },
+    {
+      topic: "Responsive Layout",
+      question: "Τι σημαίνει ο όρος Responsive Web Design (Αποκριτικός Σχεδιασμός);",
+      options: [
+        "Η ιστοσελίδα φορτώνει μόνο σε σταθερούς υπολογιστές με μεγάλη οθόνη.",
+        "Η διάταξη και τα στοιχεία της σελίδας προσαρμόζονται αυτόματα σε κάθε μέγεθος οθόνης (κινητό, tablet, desktop).",
+        "Η ιστοσελίδα περιέχει μόνο κείμενο χωρίς καθόλου εικόνες.",
+        "Η σελίδα απαντά αυτόματα στα μηνύματα των χρηστών μέσω AI."
+      ],
+      correct: 1,
+      feedback: "Το Responsive Layout εξασφαλίζει ότι μια ιστοσελίδα προβάλλεται ευανάγνωστα και λειτουργικά σε όλες τις συσκευές ανεξαρτήτως πλάτους οθόνης."
+    },
+    {
+      topic: "Responsive Layout",
+      question: "Ποια ετικέτα &lt;meta&gt; είναι απαραίτητη στο &lt;head&gt; για να λειτουργεί σωστά το Responsive Layout στις κινητές συσκευές;",
+      options: [
+        "&lt;meta name=&quot;responsive&quot; content=&quot;true&quot;&gt;",
+        "&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;",
+        "&lt;meta name=&quot;screen&quot; content=&quot;mobile&quot;&gt;",
+        "&lt;meta charset=&quot;responsive&quot;&gt;"
+      ],
+      correct: 1,
+      feedback: "Το viewport meta tag ρυθμίζει το πλάτος της σελίδας ώστε να ταιριάζει με το πραγματικό πλάτος της οθόνης της εκάστοτε συσκευής (width=device-width)."
+    },
+    {
+      topic: "Responsive Layout",
+      question: "Ποιος κανόνας CSS χρησιμοποιείται για να εφαρμόσουμε διαφορετικό στυλ όταν το πλάτος της οθόνης είναι έως 600px;",
+      options: [
+        "@responsive (max-width: 600px) { ... }",
+        "@media (max-width: 600px) { ... }",
+        "@screen (width &lt;= 600px) { ... }",
+        "body[width=&quot;600px&quot;] { ... }"
+      ],
+      correct: 1,
+      feedback: "Τα CSS Media Queries (@media (max-width: 600px) { ... }) επιτρέπουν την εφαρμογή ειδικών κανόνων CSS ανάλογα με τις διαστάσεις της οθόνης."
+    }
+  ];
+
+  const form = document.getElementById("quiz-form");
+
+  function renderQuiz() {
+    form.innerHTML = "";
+    questions.forEach((q, index) => {
+      const card = document.createElement("div");
+      card.className = "question-card";
+      card.id = "q-card-" + index;
+
+      let optionsHtml = "";
+      q.options.forEach((opt, optIdx) => {
+        optionsHtml += `
+          <label class="option-label">
+            <input type="radio" name="q${index}" value="${optIdx}" onchange="updateProgress()">
+            <span>${opt}</span>
+          </label>
+        `;
+      });
+
+      card.innerHTML = `
+        <div class="q-header">
+          <span class="q-badge">${q.topic}</span>
+          <span class="q-points">Ερώτηση ${index + 1} από ${questions.length} (4 μον.)</span>
+        </div>
+        <p class="q-title">${index + 1}. ${q.question}</p>
+        <div class="options">${optionsHtml}</div>
+      `;
+      form.appendChild(card);
+    });
+  }
+
+  function updateProgress() {
+    let answered = 0;
+    questions.forEach((_, idx) => {
+      const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+      const card = document.getElementById("q-card-" + idx);
+      if (selected) {
+        answered++;
+        card.classList.remove("unanswered");
+      }
+    });
+    document.getElementById("answered-counter").textContent = "Απαντημένες: " + answered + " / " + questions.length;
+  }
+
+  function gradeQuiz() {
+    let score = 0;
+    let wrongList = [];
+    let firstUnanswered = null;
+
+    questions.forEach((q, idx) => {
+      const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+      const card = document.getElementById("q-card-" + idx);
+
+      if (!selected) {
+        card.classList.add("unanswered");
+        if (!firstUnanswered) firstUnanswered = card;
+        wrongList.push({
+          number: idx + 1,
+          topic: q.topic,
+          question: q.question,
+          userAnswer: "<em>Καμία απάντηση</em>",
+          correctAnswer: q.options[q.correct],
+          feedback: q.feedback
+        });
+      } else {
+        card.classList.remove("unanswered");
+        const val = parseInt(selected.value, 10);
+        if (val === q.correct) {
+          score += 4;
+        } else {
+          wrongList.push({
+            number: idx + 1,
+            topic: q.topic,
+            question: q.question,
+            userAnswer: q.options[val],
+            correctAnswer: q.options[q.correct],
+            feedback: q.feedback
+          });
+        }
+      }
+    });
+
+    if (firstUnanswered) {
+      const proceed = confirm("Υπάρχουν αναπάντητες ερωτήσεις (επισημασμένες με πορτοκαλί πλαίσιο). Θέλετε να ολοκληρώσετε τη βαθμολόγηση τώρα;");
+      if (!proceed) {
+        firstUnanswered.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+    }
+
+    let gradeText = "";
+    let gradeColor = "#1e3a8a";
+    if (score >= 85) {
+      gradeText = "Άριστα! Εξαιρετική προετοιμασία.";
+      gradeColor = "#15803d";
+    } else if (score >= 70) {
+      gradeText = "Πολύ Καλά! Μικρές λεπτομέρειες απομένουν.";
+      gradeColor = "#0369a1";
+    } else if (score >= 50) {
+      gradeText = "Καλά! Χρειάζεται επανάληψη στα σημεία που έγιναν λάθη.";
+      gradeColor = "#b45309";
+    } else {
+      gradeText = "Χρειάζεται περαιτέρω μελέτη και εξάσκηση.";
+      gradeColor = "#b91c1c";
+    }
+
+    const resultsPanel = document.getElementById("results-panel");
+    let html = `
+      <div class="score-box">
+        <div style="font-size: 1rem; color: #64748b; font-weight: 600;">ΣΥΝΟΛΙΚΗ ΒΑΘΜΟΛΟΓΙΑ</div>
+        <div class="score-number" style="color: ${gradeColor};">${score} / 100</div>
+        <div class="score-grade" style="color: ${gradeColor};">${gradeText}</div>
+        <div style="margin-top: 8px; font-size: 0.92rem; color: #475569;">
+          Σωστές απαντήσεις: <strong>${score / 4}</strong> από ${questions.length} &bull; Λάθη / Αναπάντητες: <strong>${wrongList.length}</strong>
+        </div>
+      </div>
+    `;
+
+    if (wrongList.length === 0) {
+      html += `<div class="all-correct">Συγχαρητήρια! Απαντήσατε σωστά σε όλες τις ερωτήσεις του quiz!</div>`;
+    } else {
+      html += `<h3 style="margin-top: 0; color: #1e293b;">Ανασκόπηση Λαθών &amp; Ανατροφοδότηση (${wrongList.length})</h3>`;
+      wrongList.forEach(item => {
+        html += `
+          <div class="wrong-item">
+            <h4>Ερώτηση ${item.number} (${item.topic}): ${item.question}</h4>
+            <p><strong>Η απάντησή σας:</strong> ${item.userAnswer}</p>
+            <p style="color: #15803d;"><strong>Σωστή απάντηση:</strong> ${item.correctAnswer}</p>
+            <div class="feedback-note">
+              <strong>Ανατροφοδότηση:</strong> ${item.feedback}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    resultsPanel.innerHTML = html;
+    resultsPanel.style.display = "block";
+    resultsPanel.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function resetQuiz() {
+    renderQuiz();
+    updateProgress();
+    const resultsPanel = document.getElementById("results-panel");
+    resultsPanel.style.display = "none";
+    resultsPanel.innerHTML = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  renderQuiz();
+</script>
+
+</body>
+</html>
